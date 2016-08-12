@@ -19,9 +19,9 @@ function command_hello {
 
 		if has_param --name "$@"; then
 			myname="$(get_param_value --name "$@")"
-			verbose 1 "Hello $myname !"
+			print 1 "Hello $myname !"
 		else
-			verbose 1 "Hello world !"
+			print 1 "Hello world !"
 		fi
 
 	}

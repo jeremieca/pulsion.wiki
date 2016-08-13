@@ -6,6 +6,7 @@ Pulsion help you to develop your bash script faster. It provides a list of funct
 
 ```shell
 print 3 "Echo only if level of verbose is <= 3"
+p 3 "p is an alias of print. It works the same way"
 ```
 
 ```shell

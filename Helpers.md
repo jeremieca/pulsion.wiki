@@ -1,7 +1,7 @@
 # Helpers
 
-[Generic helpers](#generic-helpers)  
-[Stream helpers](#stream-helpers)
+  - [Generic helpers](#generic-helpers)  
+  - [Stream helpers](#stream-helpers)
 
 ## Generic helpers
 
@@ -74,6 +74,47 @@ index="$(get_index_in_array "$value" "${array[@]}")"
 ```
 
 ## Stream helpers
+
+Easily manage stdin and stdout streams with filters, duplicators, actions...
+
+### Create a basic stream
+
+In this example, we capture the output of ```ls``` command, keep only directories with ```test```in the name, then remove it.
+
+```shell
+stream::action rm \
+  stream::filter *"test"* \
+    ls
+```
+
+_Note :_ The Pulsion stream must be read **from bottom to top**.
+
+### Duplicate a stream
+
+Sometimes, you want to apply multiples pipelines on the same stream. So, you need to duplicate the stream and apply different pipeline on each copy.  
+  
+In the below example, the ```ls``` output is duplicated. We apply to pipeline on it.  
+  
+In the first pipeline, we keep only directories containing ```test``` and then, removes it.  
+In the second pipeline, we keep only directories containing ```my-text``` and we store the output of "cat" command in the file with name "my-file".  
+  
+```shell
+  stream::duplicator::new
+
+  # Configure first pipeline
+  stream::duplicator::add \
+    stream::action rm =\
+    stream::filter *"test"*
+
+  # Configure second pipeline
+  stream::duplicator::add \
+    stream::to-file my-file =\
+    stream::action cat =\
+    stream::filter *"my-text"*
+
+  # Execute ls
+  stream::duplicator::forward ls
+```
 
 #### Contributions to helpers
 

@@ -1,4 +1,9 @@
-# Available helpers
+# Helpers
+
+[Generic helpers](#generic-helpers)  
+[Stream helpers](#stream-helpers)
+
+## Generic helpers
 
 Pulsion help you to develop your bash script faster. It provides a list of functions to make generic actions in your command process. This functions, available by default in Pulsion, are called helpers.
 
@@ -67,6 +72,8 @@ if [[ $(get_platform) != "osx" ]]; then
 index="$(get_index_in_array "$value" "${array[@]}")"
 # Return -1 if nothing is found
 ```
+
+## Stream helpers
 
 #### Contributions to helpers
 

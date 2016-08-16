@@ -116,6 +116,15 @@ In the second pipeline, we keep only directories containing ```my-text``` and we
   stream::duplicator::forward ls
 ```
 
+### All streams functions available
+
+  - ```stream::print-stderr``` : Print the stream only if it comes from stderr (must be use as first-level function)
+  - ```stream::print-stdout``` : Print the stream only if it comes from stdout (must be use as first-level function)
+  - ```stream::print 2``` : Print the stream if verbose >= 2
+  - ```stream::filter *"regex"*``` : Forward the stream line only if line match regex
+  - ```stream::action command``` : Execute a shell command or a bash function with stream line as argument
+  - ```stream::to-file``` : Write the stream lines in a file
+
 #### Contributions to helpers
 
 If you think that an helper can be added, create an issue and talk us about it or push a pull request.

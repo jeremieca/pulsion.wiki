@@ -73,7 +73,7 @@ index="$(get_index_in_array "$value" "${array[@]}")"
 # Return -1 if nothing is found
 ```
 
-## Stream helpers
+## Stream helpers (alpha)
 
 Easily manage stdin and stdout streams with filters, duplicators, actions...
 
